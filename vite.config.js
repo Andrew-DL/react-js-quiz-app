@@ -1,9 +1,16 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-setupFiles: ['./vitest-setup.js']
+setupFiles: ['./src/setup.js']
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+    plugins: [react()],
+    test: {
+        environment: 'jsdom',
+        setupFiles: './src/setup.js',
+        coverage: {
+            provider: 'istanbul'
+        }
+    }
 });
